@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Bug Analyzer & Fix Advisor</title>
+    <meta name="description" content="Automated Defect Triage, RAG vector retrieval, Defect Pattern Analytics, and Knowledge Base Growth platform.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="badge">Infosys Springboard</div>
+            <h1>AI Smart Bug Analyzer <span class="accent-text">& Fix Advisor</span></h1>
+            <p class="subtitle">Multi-Agent Defect Analysis • FAISS RAG Retrieval • Defect Pattern Analytics • Self-Learning Knowledge Base</p>
+            
+            <div class="system-status-bar">
+                <div class="status-indicator">
+                    <span class="status-dot" id="backendStatusDot"></span>
+                    <span id="backendStatusText">Checking Backend...</span>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot yellow" id="indexStatusDot"></span>
+                    <span id="indexStatusText">FAISS Index: Checking...</span>
+                </div>
+                <button id="btnInitIndex" class="btn btn-secondary btn-sm">⚡ Index Kaggle Dataset</button>
+            </div>
+
+            <!-- Milestone 4 Navigation Tabs -->
+            <div class="main-nav-tabs">
+                <button class="nav-tab-btn active" id="navAnalyzerTab">🐛 Single Bug Analyzer & Findings</button>
+                <button class="nav-tab-btn" id="navAnalyticsTab">📈 Defect Pattern Analytics Dashboard</button>
+            </div>
+        </header>
+
+        <!-- View 1: Main Single Bug Analyzer Layout -->
+        <main class="grid-layout" id="analyzerView">
+            <!-- Left Panel: Bug Submission Form -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <h2>🐛 Submit Bug Report / Log File</h2>
+                    <p>Paste a raw stack trace or upload a log file for automated triage.</p>
+                </div>
+
+                <!-- Input Mode Tabs -->
+                <div class="tab-group">
+                    <button class="tab-btn active" data-tab="textTab">Paste Text / Log</button>
+                    <button class="tab-btn" data-tab="fileTab">Upload File (.log / .txt)</button>
+                </div>
+
+                <!-- Tab 1: Text Paste -->
+                <div id="textTab" class="tab-content active">
+                    <div class="form-group">
+                        <label for="bugTitle">Bug Title / Short Summary</label>
+                        <input type="text" id="bugTitle" placeholder="e.g. NullPointerException in UserAuthService" value="NullPointerException in Auth Filter">
+                    </div>
+                    <div class="form-group">
+                        <label for="bugText">Raw Bug Report / Stack Trace</label>
+                        <textarea id="bugText" rows="10" placeholder="Paste full error message, logs, or stack trace here..."></textarea>
+                    </div>
+                    <button id="btnSubmitText" class="btn btn-primary btn-block">
+                        <span>Analyze & Retrieve Similar Bugs</span>
+                        <span class="btn-icon">➔</span>
+                    </button>
+                </div>
+
+                <!-- Tab 2: File Upload -->
+                <div id="fileTab" class="tab-content">
+                    <div class="file-drop-zone" id="dropZone">
+                        <div class="drop-icon">📁</div>
+                        <p class="drop-title">Drag & drop your log file here</p>
+                        <p class="drop-subtitle">Supports .txt and .log formats</p>
+                        <input type="file" id="fileInput" accept=".txt,.log" hidden>
+                        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('fileInput').click()">Browse File</button>
+                    </div>
+                    <div id="selectedFileInfo" class="file-info hidden">
+                        <span>Selected file: <strong id="fileName">none</strong></span>
+                        <button id="btnSubmitFile" class="btn btn-primary btn-block mt-3">
+                            <span>Upload & Retrieve Similar Bugs</span>
+                            <span class="btn-icon">➔</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Processing & RAG Results -->
+            <section class="card output-card">
+                <div class="card-header">
+                    <h2>🔍 RAG Pipeline Output</h2>
+                    <p>Cleaned text, chunking breakdown, and FAISS vector similarity search results.</p>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="spinner-container hidden">
+                    <div class="spinner"></div>
+                    <p id="spinnerText">Processing vector pipeline...</p>
+                </div>
+
+                <!-- Empty Placeholder State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h3>No Bug Analyzed Yet</h3>
+                    <p>Submit a bug report on the left panel to trigger the preprocessing, chunking, and FAISS retrieval pipeline.</p>
+                </div>
+
+                <!-- Results View -->
+                <div id="resultsContainer" class="results-container hidden">
+                    <!-- Submission Metadata -->
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-label">Submission ID</span>
+                            <span class="metric-value accent" id="resSubmissionId">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Original Length</span>
+                            <span class="metric-value" id="resOrigLength">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Total Chunks</span>
+                            <span class="metric-value" id="resChunkCount">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Cleaned Text Accordion -->
+                    <details class="accordion" open>
+                        <summary class="accordion-title">
+                            <span>✨ Preprocessed & Cleaned Text</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <pre><code id="resCleanedText">Cleaned text will appear here...</code></pre>
+                        </div>
+                    </details>
+
+                    <!-- Text Chunks Breakdown -->
+                    <details class="accordion">
+                        <summary class="accordion-title">
+                            <span>🧩 Recursive Text Chunks (<span id="chunkCountBadge">0</span>)</span>
+                        </summary>
+                        <div class="accordion-body" id="resChunksList">
+                            <!-- Chunks injected dynamically -->
+                        </div>
+                    </details>
+
+                    <!-- Multi-Agent Analysis Pipeline Results Dashboard -->
+                    <div class="section-title mt-4">
+                        <div class="section-header-flex">
+                            <h3>📊 Multi-Agent Structured Findings Display</h3>
+                            <span id="agentStatusBadge" class="agent-status-badge">Agent Mode: Initializing</span>
+                        </div>
+                    </div>
+
+                    <div id="resAgentCard" class="agent-card">
+                        <!-- 1. Triage Agent Section -->
+                        <div class="agent-section">
+                            <div class="agent-section-title">
+                                <span>🎯 Defect Triage Agent</span>
+                            </div>
+                            <div class="triage-metrics-grid">
+                                <div class="triage-badge-box">
+                                    <span class="label">Severity</span>
+                                    <span class="badge-pill" id="resAgentSeverity">-</span>
+                                </div>
+                                <div class="triage-badge-box">
+                                    <span class="label">Priority</span>
+                                    <span class="badge-pill" id="resAgentPriority">-</span>
+                                </div>
+                                <div class="triage-badge-box">
+                                    <span class="label">Affected Component</span>
+                                    <span class="value" id="resAgentComponent">-</span>
+                                </div>
+                                <div class="triage-badge-box">
+                                    <span class="label">Confidence</span>
+                                    <span class="value accent" id="resAgentConfidence">-</span>
+                                </div>
+                            </div>
+                            <div class="agent-reasoning-box">
+                                <strong>Reasoning:</strong> <span id="resAgentReasoning">-</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Log Analysis Agent Section -->
+                        <div class="agent-section mt-3">
+                            <div class="agent-section-title">
+                                <span>🔎 Log & Stack Trace Analysis Agent</span>
+                            </div>
+                            <div class="log-analysis-grid">
+                                <div class="log-info-item">
+                                    <span class="label">Exception Type</span>
+                                    <span class="value code-val" id="resLogException">-</span>
+                                </div>
+                                <div class="log-info-item">
+                                    <span class="label">Failure Point</span>
+                                    <span class="value code-val highlight" id="resLogFailurePoint">-</span>
+                                </div>
+                            </div>
+                            <div class="log-summary-box mt-2">
+                                <strong>Error Summary:</strong> <span id="resLogErrorSummary">-</span>
+                            </div>
+                            <div class="log-stack-box mt-2">
+                                <strong>Affected Call Stack Sequence:</strong>
+                                <ul id="resLogCodePath" class="code-path-list">
+                                    <!-- Stack frames injected dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 3. Root Cause Agent Section -->
+                        <div class="agent-section mt-3">
+                            <div class="agent-section-title">
+                                <span>🧠 Root Cause Analysis Agent (RAG Grounded)</span>
+                                <span class="confidence-meter-tag" id="resRcConfidenceTag">Confidence: -</span>
+                            </div>
+                            <div class="agent-reasoning-box highlight-border">
+                                <strong>Hypothesis:</strong> <span id="resRcHypothesis">-</span>
+                            </div>
+                            <div class="evidence-box mt-2">
+                                <strong>Supporting Historical Evidence:</strong>
+                                <ul id="resRcEvidenceList" class="evidence-list mt-1">
+                                    <!-- Evidence injected dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 4. Duplicate Detection Agent Section -->
+                        <div class="agent-section mt-3">
+                            <div class="agent-section-title">
+                                <span>👯 Duplicate Detection Agent</span>
+                                <span class="badge-pill" id="resDupBadge">Checking...</span>
+                            </div>
+                            <div id="resDupContainer" class="dup-matches-list mt-2">
+                                <!-- Duplicate matches injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- 5. Remediation & Fix Advisor Agent Section -->
+                        <div class="agent-section mt-3">
+                            <div class="agent-section-title">
+                                <span>🛠️ Remediation & Actionable Fix Advisor</span>
+                            </div>
+                            <div class="remediation-box">
+                                <div class="remediation-steps">
+                                    <strong>Recommended Actionable Fix:</strong>
+                                    <div id="resRemediationFix" class="fix-instructions-text mt-1">-</div>
+                                </div>
+                                <div class="remediation-code-box mt-2">
+                                    <div class="code-box-header">
+                                        <span>Code Fix Example Snippet</span>
+                                    </div>
+                                    <pre><code id="resRemediationCode">// Proposed code fix snippet...</code></pre>
+                                </div>
+                                <div class="prevention-tips-box mt-2">
+                                    <strong>Best Practices & Prevention Tips:</strong>
+                                    <ul id="resRemediationTips" class="prevention-tips-list mt-1">
+                                        <!-- Prevention tips injected dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Knowledge Base Growth Mechanism Section (Milestone 4) -->
+                        <div class="agent-section mt-3 highlight-kb-card">
+                            <div class="agent-section-title">
+                                <span>🌱 Knowledge Base Growth & Resolution Confirmation</span>
+                                <span class="badge-pill kb-status-badge" id="resKbStatusBadge">Status: Open</span>
+                            </div>
+                            <div class="kb-resolution-container mt-2">
+                                <p class="kb-desc">Closing the RAG Feedback Loop: Confirming this defect's resolution embeds the fix back into the FAISS vector database so future submissions automatically retrieve it.</p>
+                                <div class="form-group mt-2">
+                                    <label for="kbActualFixInput"><strong>Confirmed Fix / Resolution Summary:</strong></label>
+                                    <textarea id="kbActualFixInput" rows="3" placeholder="Enter the verified fix applied to resolve this defect..."></textarea>
+                                </div>
+                                <div class="kb-action-flex mt-2">
+                                    <button id="btnConfirmResolve" class="btn btn-success">
+                                        <span>✅ Confirm Resolution & Index into Vector Store</span>
+                                    </button>
+                                    <span id="kbSuccessMsg" class="kb-success-msg hidden">✨ Resolution Indexed into FAISS Knowledge Base!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAISS Retrieved Historical Bugs -->
+                    <div class="section-title mt-4">
+                        <h3>📚 FAISS Top-K Similar Historical Defects</h3>
+                    </div>
+                    <div id="resSimilarBugsList" class="bugs-list">
+                        <!-- Similar bug cards injected dynamically -->
+                    </div>
+
+                    <!-- Raw JSON Response view -->
+                    <details class="accordion mt-3">
+                        <summary class="accordion-title">
+                            <span>💻 Raw JSON Output (API Debugging)</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <pre><code id="resRawJson">{}</code></pre>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <!-- View 2: Defect Pattern Analytics Dashboard -->
+        <div id="analyticsView" class="analytics-container hidden">
+            <div class="card analytics-card">
+                <div class="card-header">
+                    <h2>📈 Defect Pattern Analytics & Knowledge Base Trends</h2>
+                    <p>Systemic pattern synthesis and high-frequency defect analysis across all processed submissions.</p>
+                </div>
+
+                <!-- Metric Summary Cards -->
+                <div class="analytics-summary-grid">
+                    <div class="analytics-stat-card">
+                        <span class="stat-icon">📑</span>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statTotalSubmissions">0</span>
+                            <span class="stat-label">Total Ingested Bugs</span>
+                        </div>
+                    </div>
+                    <div class="analytics-stat-card">
+                        <span class="stat-icon">🌱</span>
+                        <div class="stat-info">
+                            <span class="stat-value accent" id="statKbGrowth">0</span>
+                            <span class="stat-label">KB Growth Additions</span>
+                        </div>
+                    </div>
+                    <div class="analytics-stat-card">
+                        <span class="stat-icon">🎯</span>
+                        <div class="stat-info">
+                            <span class="stat-value green" id="statResolutionRate">0%</span>
+                            <span class="stat-label">Defect Resolution Rate</span>
+                        </div>
+                    </div>
+                    <div class="analytics-stat-card">
+                        <span class="stat-icon">🚨</span>
+                        <div class="stat-info">
+                            <span class="stat-value red" id="statCriticalCount">0</span>
+                            <span class="stat-label">Critical / P0 Defects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pattern Breakdown Grid -->
+                <div class="analytics-content-grid mt-4">
+                    <!-- Left Sub-panel: High Frequency Components -->
+                    <div class="analytics-subcard">
+                        <h3>🧩 High-Frequency Affected Components</h3>
+                        <p class="subcard-desc">Codebase subsystems flagging the highest volume of defect reports.</p>
+                        <div id="analyticsComponentsList" class="components-frequency-list mt-3">
+                            <!-- Component bars injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right Sub-panel: Exception Type Clusters -->
+                    <div class="analytics-subcard">
+                        <h3>🔎 Recurring Exception Type Clusters</h3>
+                        <p class="subcard-desc">Distribution of error/exception types surfaced across bug logs.</p>
+                        <div id="analyticsExceptionClusters" class="exception-clusters-list mt-3">
+                            <!-- Exception clusters injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Systemic Issue Patterns -->
+                <div class="analytics-subcard mt-4">
+                    <h3>🧠 Systemic Root Cause Issue Patterns</h3>
+                    <p class="subcard-desc">Recurring architectural failure themes identified across distinct bug submissions.</p>
+                    <div id="analyticsSystemicPatterns" class="systemic-patterns-grid mt-3">
+                        <!-- Systemic patterns injected dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AI Smart Bug Analyzer & Fix Advisor</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

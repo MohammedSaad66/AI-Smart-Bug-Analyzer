@@ -32,8 +32,10 @@ app.include_router(api_router)
 # Mount Frontend static files
 PROJECT_ROOT = BACKEND_DIR.parent
 FRONTEND_DIR = PROJECT_ROOT / "Frontend"
+if not FRONTEND_DIR.exists() or not (FRONTEND_DIR / "index.html").exists():
+    FRONTEND_DIR = BACKEND_DIR / "Frontend"
 
-if FRONTEND_DIR.exists():
+if FRONTEND_DIR.exists() and (FRONTEND_DIR / "index.html").exists():
     if (FRONTEND_DIR / "css").exists():
         app.mount("/css", StaticFiles(directory=FRONTEND_DIR / "css"), name="css")
     if (FRONTEND_DIR / "js").exists():
@@ -41,14 +43,7 @@ if FRONTEND_DIR.exists():
 
     @app.get("/", include_in_schema=False)
     def serve_frontend():
-        index_file = FRONTEND_DIR / "index.html"
-        if index_file.exists():
-            return FileResponse(index_file)
-        return {
-            "message": "Welcome to AI Smart Bug Analyzer & Fix Advisor API",
-            "docs_url": "/docs",
-            "health_check": "/api/health"
-        }
+        return FileResponse(FRONTEND_DIR / "index.html")
 else:
     @app.get("/")
     def root():
