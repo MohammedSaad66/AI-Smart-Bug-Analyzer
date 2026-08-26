@@ -1,0 +1,15 @@
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-huggingface>=0.0.1
+langchain-text-splitters>=0.0.1
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.2
+kagglehub>=0.2.0
+pandas>=2.0.0
+python-multipart>=0.0.6
+# Optional LLM backends (set GEMINI_API_KEY or OPENAI_API_KEY to activate)
+langchain-google-genai>=1.0.0
+langchain-openai>=0.1.0
