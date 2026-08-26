@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-08-25T22:49:31Z",
+  "total_cases": 6,
+  "passed_cases": 6,
+  "pass_rate_percent": 100.0,
+  "metrics": {
+    "triage_accuracy_percent": 100.0,
+    "log_extraction_accuracy_percent": 100.0,
+    "remediation_relevance_percent": 100.0,
+    "duplicate_detection_percent": 0.0
+  },
+  "analytics_summary": {
+    "total_submissions": 11,
+    "total_resolved": 4,
+    "total_open": 7,
+    "kb_growth_count": 4,
+    "resolution_rate_percent": 36.4,
+    "affected_components": [
+      {
+        "component": "Database & Persistence",
+        "count": 3,
+        "percentage": 27.3
+      },
+      {
+        "component": "Authentication & Security",
+        "count": 2,
+        "percentage": 18.2
+      },
+      {
+        "component": "Authentication",
+        "count": 2,
+        "percentage": 18.2
+      },
+      {
+        "component": "Database",
+        "count": 2,
+        "percentage": 18.2
+      },
+      {
+        "component": "API & Network Controller",
+        "count": 1,
+        "percentage": 9.1
+      },
+      {
+        "component": "API Gateway",
+        "count": 1,
+        "percentage": 9.1
+      }
+    ],
+    "severity_distribution": {
+      "Low": 4,
+      "Critical": 3,
+      "High": 3,
+      "Medium": 1
+    },
+    "priority_distribution": {
+      "P3": 4,
+      "P0": 3,
+      "P1": 3,
+      "P2": 1
+    },
+    "exception_clusters": [
+      {
+        "exception_type": "UnknownException",
+        "count": 2,
+        "percentage": 18.2
+      },
+      {
+        "exception_type": "KeyError",
+        "count": 2,
+        "percentage": 18.2
+      },
+      {
+        "exception_type": "NullPointerException",
+        "count": 2,
+        "percentage": 18.2
+      },
+      {
+        "exception_type": "ArgumentNullException",
+        "count": 1,
+        "percentage": 9.1
+      },
+      {
+        "exception_type": "Error",
+        "count": 1,
+        "percentage": 9.1
+      },
+      {
+        "exception_type": "UnhandledPromiseRejection",
+        "count": 1,
+        "percentage": 9.1
+      },
+      {
+        "exception_type": "DeadlockDetected",
+        "count": 1,
+        "percentage": 9.1
+      },
+      {
+        "exception_type": "NilPointerDereference",
+        "count": 1,
+        "percentage": 9.1
+      }
+    ],
+    "systemic_patterns": [
+      {
+        "theme": "Null Dereference & Missing Validation",
+        "affected_area": "Authentication & Gateway Filters",
+        "frequency_count": 5,
+        "description": "Lack of defensive null/nil validation on request headers and unmarshalled request bodies before method invocation.",
+        "recommendation": "Enforce mandatory @NonNull check annotations and introduce guard clauses in filter pipelines."
+      },
+      {
+        "theme": "Resource & Connection Exhaustion",
+        "affected_area": "Database Access & Connection Pooling",
+        "frequency_count": 4,
+        "description": "Unclosed database connections and inconsistent lock acquisition ordering under high concurrency.",
+        "recommendation": "Enforce try-finally resource cleanup patterns and establish standardized lock acquisition ordering in database migrations."
+      },
+      {
+        "theme": "Unsafe Data Structure Indexing",
+        "affected_area": "API Payload Parsers",
+        "frequency_count": 2,
+        "description": "Direct dictionary key access on dynamic JSON/JWT payloads without dictionary fallback options.",
+        "recommendation": "Use safe property getters with fallback values (e.g. dict.get('key')) and schema validation models."
+      }
+    ]
+  }
+}

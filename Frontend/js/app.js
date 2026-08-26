@@ -1,6 +1,7 @@
-// AI Smart Bug Analyzer & Fix Advisor - Frontend Client (Milestone 4 Final)
-
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+// Dynamic API base URL: relative /api for production/Render deployment, with fallback for local dev servers (e.g. port 5500)
+const API_BASE_URL = (window.location.port === '5500' || window.location.port === '3000')
+    ? 'http://127.0.0.1:8000/api'
+    : '/api';
 
 // DOM Element Selectors
 const backendStatusDot = document.getElementById('backendStatusDot');

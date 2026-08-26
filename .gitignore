@@ -7,10 +7,10 @@ venv/
 ENV/
 env/
 
-# Data & FAISS index storage
-Backend/data/
-*.faiss
-*.pkl
+# Data & FAISS index storage (commit pre-built index for deployment)
+!Backend/data/faiss_index/
+!Backend/data/faiss_index/*
+!Backend/data/submissions.json
 
 # IDE / OS
 .vscode/

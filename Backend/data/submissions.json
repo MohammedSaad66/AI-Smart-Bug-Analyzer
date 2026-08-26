@@ -1,0 +1,920 @@
+[
+  {
+    "submission_id": "SUB-B169E3E5",
+    "title": "NullPointerException in Auth Filter",
+    "cleaned_text": "2026-07-30 10:15:22 ERROR [main] c.a.u.UserAuthService - Authentication failed\njava.lang.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"tokenHeader\" is null\n\tat com.auth.UserAuthService.validateToken(UserAuthService.java:42)\n\tat com.api.SecurityFilter.doFilter(SecurityFilter.java:18)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "High",
+        "priority": "P1",
+        "affected_component": "Authentication & Security",
+        "confidence_score": 0.88,
+        "reasoning": "[LLM Error - Rule Fallback] Detected unhandled exception or service blocking failure affecting runtime operations.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "NullPointerException",
+        "failure_point": "UserAuthService.java:42 (validateToken)",
+        "affected_code_path": [
+          "UserAuthService.java:42 (validateToken)",
+          "SecurityFilter.java:18 (doFilter)",
+          "ApplicationFilterChain.java:193 (internalDoFilter)"
+        ],
+        "error_summary": "2026-07-30 10:15:22 ERROR [main] c.a.u.UserAuthService - Authentication failed",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Unchecked null reference dereference in UserAuthService.java:42 (validateToken). A variable or object reference was accessed prior to null-validation or initialization check.",
+        "confidence_score": 0.9,
+        "supporting_evidence": [
+          {
+            "bug_id": "HIST-GENERIC",
+            "title": "Generic Exception Standard Resolution Knowledgebase",
+            "relevance": "Corresponds to common runtime exception patterns in the knowledgebase."
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": false,
+        "match_count": 0,
+        "top_matches": [],
+        "used_fallback": true
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Open the file containing UserAuthService.java:42 (validateToken).\n2. Add explicit null guard condition before dereferencing variables (e.g. `if (tokenHeader == null || tokenHeader.isEmpty())`).\n3. Return appropriate HTTP 401 Unauthorized or thrown custom AuthenticationException instead of crashing.\n4. Add unit test coverage verifying request behavior when authorization headers are missing.",
+        "code_example": "// Proposed Refactoring Fix for UserAuthService.java:42 (validateToken)\nif (tokenHeader == null || tokenHeader.trim().isEmpty()) {\n    logger.warn(\"Missing or empty authorization header in request\");\n    throw new InvalidTokenException(\"Authorization token is required\");\n}\nreturn tokenHeader.equals(expectedToken);",
+        "prevention_tips": [
+          "Use `@NonNull` / `@Nullable` annotations or Java `Optional<T>` wrappers.",
+          "Enforce strict API request payload validation middleware.",
+          "Include automated integration test cases for missing/null header fields."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T06:12:40.294724+00:00",
+      "agent_status": "fallback_rules"
+    },
+    "submitted_at": "2026-08-26T06:12:40.351493+00:00"
+  },
+  {
+    "submission_id": "SUB-DC6AFAC0",
+    "title": "NullPointerException in Auth Filter",
+    "cleaned_text": "2026-07-30 10:15:22 ERROR [main] c.a.u.UserAuthService - Authentication failed\njava.lang.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"tokenHeader\" is null\n\tat com.auth.UserAuthService.validateToken(UserAuthService.java:42)\n\tat com.api.SecurityFilter.doFilter(SecurityFilter.java:18)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "High",
+        "priority": "P1",
+        "affected_component": "Authentication & Security",
+        "confidence_score": 0.88,
+        "reasoning": "[LLM Error - Rule Fallback] Detected unhandled exception or service blocking failure affecting runtime operations.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "NullPointerException",
+        "failure_point": "UserAuthService.java:42 (validateToken)",
+        "affected_code_path": [
+          "UserAuthService.java:42 (validateToken)",
+          "SecurityFilter.java:18 (doFilter)",
+          "ApplicationFilterChain.java:193 (internalDoFilter)"
+        ],
+        "error_summary": "2026-07-30 10:15:22 ERROR [main] c.a.u.UserAuthService - Authentication failed",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Unchecked null reference dereference in UserAuthService.java:42 (validateToken). A variable or object reference was accessed prior to null-validation or initialization check.",
+        "confidence_score": 0.9,
+        "supporting_evidence": [
+          {
+            "bug_id": "E2E-TC-01",
+            "title": "Java Spring Boot Auth Filter NullPointerException",
+            "relevance": "Matches error pattern with similarity score 0.85"
+          },
+          {
+            "bug_id": "HIST-101",
+            "title": "NullPointerException in UserAuthService during JWT Token Validation",
+            "relevance": "Matches error pattern with similarity score 0.76"
+          },
+          {
+            "bug_id": "550090",
+            "title": "URISyntaxException if AUT Location contains Spaces",
+            "relevance": "Matches error pattern with similarity score 0.44"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "E2E-TC-01",
+            "title": "Java Spring Boot Auth Filter NullPointerException",
+            "similarity_score": 0.8495,
+            "resolution_summary": "Apply explicit null check for tokenHeader: if (tokenHeader != null && tokenHeader.startsWith('Bearer '))"
+          },
+          {
+            "bug_id": "HIST-101",
+            "title": "NullPointerException in UserAuthService during JWT Token Validation",
+            "similarity_score": 0.7629,
+            "resolution_summary": "Resolved in HIST-101: Added null check validation prior to method execution and safe fallback return value."
+          },
+          {
+            "bug_id": "550090",
+            "title": "URISyntaxException if AUT Location contains Spaces",
+            "similarity_score": 0.4412,
+            "resolution_summary": "Resolved in 550090: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Open the file containing UserAuthService.java:42 (validateToken).\n2. Add explicit null guard condition before dereferencing variables (e.g. `if (tokenHeader == null || tokenHeader.isEmpty())`).\n3. Return appropriate HTTP 401 Unauthorized or thrown custom AuthenticationException instead of crashing.\n4. Add unit test coverage verifying request behavior when authorization headers are missing. (Referencing past resolution from E2E-TC-01: 'Apply explicit null check for tokenHeader: if (tokenHeader != null && tokenHeader.startsWith('Bearer '))')",
+        "code_example": "// Proposed Refactoring Fix for UserAuthService.java:42 (validateToken)\nif (tokenHeader == null || tokenHeader.trim().isEmpty()) {\n    logger.warn(\"Missing or empty authorization header in request\");\n    throw new InvalidTokenException(\"Authorization token is required\");\n}\nreturn tokenHeader.equals(expectedToken);",
+        "prevention_tips": [
+          "Use `@NonNull` / `@Nullable` annotations or Java `Optional<T>` wrappers.",
+          "Enforce strict API request payload validation middleware.",
+          "Include automated integration test cases for missing/null header fields."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T06:00:52.195888+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T06:00:52.206547+00:00"
+  },
+  {
+    "submission_id": "E2E-TC-06",
+    "title": "C# EF Core Connection String ArgumentNullException",
+    "cleaned_text": "System.ArgumentNullException: Value cannot be null. (Parameter 'connectionString')\n   at Microsoft.EntityFrameworkCore.Utilities.Check.NotEmpty(String value, String parameterName)\n   at Microsoft.EntityFrameworkCore.SqlServerDbContextOptionsExtensions.UseSqlServer(DbContextOptionsBuilder optionsBuilder, String connectionString)\n   at App.Data.AppDbContext.OnConfiguring(DbContextOptionsBuilder optionsBuilder) in C:\\Source\\App\\Data\\AppDbContext.cs:line 28",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "Low",
+        "priority": "P3",
+        "affected_component": "Database & Persistence",
+        "confidence_score": 0.75,
+        "reasoning": "[LLM Error - Rule Fallback] Minor anomaly or generic issue report without critical error signatures.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "ArgumentNullException",
+        "failure_point": "Unknown Line / Function",
+        "affected_code_path": [],
+        "error_summary": "System.ArgumentNullException: Value cannot be null. (Parameter 'connectionString')",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Runtime execution failure near Unknown Line / Function. Unhandled exception condition caused pipeline breakdown during processing.",
+        "confidence_score": 0.75,
+        "supporting_evidence": [
+          {
+            "bug_id": "550340",
+            "title": "NullPointerException in CloneCommand#cleanup",
+            "relevance": "Matches error pattern with similarity score 0.43"
+          },
+          {
+            "bug_id": "550494",
+            "title": "NullPointerException compiling aspect using @DeclareParents to implement interface",
+            "relevance": "Matches error pattern with similarity score 0.43"
+          },
+          {
+            "bug_id": "550068",
+            "title": "empty action is not visible in the property sheet",
+            "relevance": "Matches error pattern with similarity score 0.42"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "550340",
+            "title": "NullPointerException in CloneCommand#cleanup",
+            "similarity_score": 0.427,
+            "resolution_summary": "Resolved in 550340: Added null check validation prior to method execution and safe fallback return value."
+          },
+          {
+            "bug_id": "550494",
+            "title": "NullPointerException compiling aspect using @DeclareParents to implement interface",
+            "similarity_score": 0.4251,
+            "resolution_summary": "Resolved in 550494: Added null check validation prior to method execution and safe fallback return value."
+          },
+          {
+            "bug_id": "550068",
+            "title": "empty action is not visible in the property sheet",
+            "similarity_score": 0.4185,
+            "resolution_summary": "Resolved in 550068: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Investigate execution path at Unknown Line / Function.\n2. Addressing root cause: [LLM Fallback] Runtime execution failure near Unknown Line / Function. Unhandled exception condition caused pipeline breakdown during processing..\n3. Wrap potential failure block with structured try-catch exception handling. (Referencing past resolution from 550340: 'Resolved in 550340: Added null check validation prior to method execution and safe fallback return value.')",
+        "code_example": "try {\n    // Safe execution block\n} catch (Exception e) {\n    logger.error(\"Operation failed at Unknown Line / Function\", e);\n    throw new ApplicationException(\"Processing failed\", e);\n}",
+        "prevention_tips": [
+          "Add comprehensive logging around risky external interactions.",
+          "Ensure exception propagation includes root cause stack traces."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T05:49:26.728187+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T05:49:26.799177+00:00"
+  },
+  {
+    "submission_id": "E2E-TC-05",
+    "title": "Go Microservice SIGSEGV Nil Pointer Dereference Panic",
+    "cleaned_text": "panic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x6b4a21]\n\ngoroutine 34 [running]:\nmain.processRequest(0x0, 0x0)\n\t/app/server.go:67 +0x3b\nnet/http.HandlerFunc.ServeHTTP(0x7c4100, 0xc0000aa000, 0xc0000a2100)\n\t/usr/local/go/src/net/http/server.go:2042 +0x44",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "Low",
+        "priority": "P3",
+        "affected_component": "API & Network Controller",
+        "confidence_score": 0.75,
+        "reasoning": "[LLM Error - Rule Fallback] Minor anomaly or generic issue report without critical error signatures.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "UnknownException",
+        "failure_point": "server.go:67",
+        "affected_code_path": [
+          "server.go:67",
+          "server.go:2042"
+        ],
+        "error_summary": "panic: runtime error: invalid memory address or nil pointer dereference",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Resource exhaustion fault at server.go:67. Memory usage exceeded allocated heap bounds, likely due to an unclosed stream or large dataset iteration.",
+        "confidence_score": 0.92,
+        "supporting_evidence": [
+          {
+            "bug_id": "550019",
+            "title": "Go build on Codewind failed with signal killed",
+            "relevance": "Matches error pattern with similarity score 0.51"
+          },
+          {
+            "bug_id": "550025",
+            "title": "OpenJ9 CI IOException: cannot allocation memory for RandomAccessFile",
+            "relevance": "Matches error pattern with similarity score 0.44"
+          },
+          {
+            "bug_id": "550263",
+            "title": "Random build errors",
+            "relevance": "Matches error pattern with similarity score 0.43"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "550019",
+            "title": "Go build on Codewind failed with signal killed",
+            "similarity_score": 0.513,
+            "resolution_summary": "Resolved in 550019: Applied bug fix patch, updated test coverage, and deployed verified build."
+          },
+          {
+            "bug_id": "550025",
+            "title": "OpenJ9 CI IOException: cannot allocation memory for RandomAccessFile",
+            "similarity_score": 0.4362,
+            "resolution_summary": "Resolved in 550025: Applied bug fix patch, updated test coverage, and deployed verified build."
+          },
+          {
+            "bug_id": "550263",
+            "title": "Random build errors",
+            "similarity_score": 0.426,
+            "resolution_summary": "Resolved in 550263: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Investigate execution path at server.go:67.\n2. Addressing root cause: [LLM Fallback] Resource exhaustion fault at server.go:67. Memory usage exceeded allocated heap bounds, likely due to an unclosed stream or large dataset iteration..\n3. Wrap potential failure block with structured try-catch exception handling. (Referencing past resolution from 550019: 'Resolved in 550019: Applied bug fix patch, updated test coverage, and deployed verified build.')",
+        "code_example": "try {\n    // Safe execution block\n} catch (Exception e) {\n    logger.error(\"Operation failed at server.go:67\", e);\n    throw new ApplicationException(\"Processing failed\", e);\n}",
+        "prevention_tips": [
+          "Add comprehensive logging around risky external interactions.",
+          "Ensure exception propagation includes root cause stack traces."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T05:49:25.947915+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T05:49:26.028166+00:00"
+  },
+  {
+    "submission_id": "E2E-TC-04",
+    "title": "PostgreSQL Database Deadlock on Transaction Update",
+    "cleaned_text": "ERROR: deadlock detected\nDETAIL: Process 14202 waits for ShareLock on transaction 88401; blocked by process 14205.\nProcess 14205 waits for ExclusiveLock on tuple (42, 12) of relation 'orders'; blocked by process 14202.\nHINT: See server log for query details.\nCONTEXT: while updating tuple (42, 12) in relation 'orders'",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "Critical",
+        "priority": "P0",
+        "affected_component": "Database & Persistence",
+        "confidence_score": 0.95,
+        "reasoning": "[LLM Error - Rule Fallback] Detected critical system-level fault, memory exhaustion, or fatal crash pattern.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "UnknownException",
+        "failure_point": "Unknown Line / Function",
+        "affected_code_path": [],
+        "error_summary": "ERROR: deadlock detected",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Runtime execution failure near Unknown Line / Function. Unhandled exception condition caused pipeline breakdown during processing.",
+        "confidence_score": 0.75,
+        "supporting_evidence": [
+          {
+            "bug_id": "HIST-105",
+            "title": "Async Task Queue Worker deadlock during Redis reconnect",
+            "relevance": "Matches error pattern with similarity score 0.46"
+          },
+          {
+            "bug_id": "HIST-102",
+            "title": "Database Connection Pool Exhaustion under Concurrent API Load",
+            "relevance": "Matches error pattern with similarity score 0.43"
+          },
+          {
+            "bug_id": "550332",
+            "title": "Add a tooltip on the LOCKED_BY_OTHER diagram semantic element figure.",
+            "relevance": "Matches error pattern with similarity score 0.42"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "HIST-105",
+            "title": "Async Task Queue Worker deadlock during Redis reconnect",
+            "similarity_score": 0.4648,
+            "resolution_summary": "Resolved in HIST-105: Increased connection pool timeout limits and added automatic retry backoff logic."
+          },
+          {
+            "bug_id": "HIST-102",
+            "title": "Database Connection Pool Exhaustion under Concurrent API Load",
+            "similarity_score": 0.4259,
+            "resolution_summary": "Resolved in HIST-102: Increased connection pool timeout limits and added automatic retry backoff logic."
+          },
+          {
+            "bug_id": "550332",
+            "title": "Add a tooltip on the LOCKED_BY_OTHER diagram semantic element figure.",
+            "similarity_score": 0.4227,
+            "resolution_summary": "Resolved in 550332: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Investigate execution path at Unknown Line / Function.\n2. Addressing root cause: [LLM Fallback] Runtime execution failure near Unknown Line / Function. Unhandled exception condition caused pipeline breakdown during processing..\n3. Wrap potential failure block with structured try-catch exception handling. (Referencing past resolution from HIST-105: 'Resolved in HIST-105: Increased connection pool timeout limits and added automatic retry backoff logic.')",
+        "code_example": "try {\n    // Safe execution block\n} catch (Exception e) {\n    logger.error(\"Operation failed at Unknown Line / Function\", e);\n    throw new ApplicationException(\"Processing failed\", e);\n}",
+        "prevention_tips": [
+          "Add comprehensive logging around risky external interactions.",
+          "Ensure exception propagation includes root cause stack traces."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T05:49:24.766828+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T05:49:24.853904+00:00"
+  },
+  {
+    "submission_id": "E2E-TC-03",
+    "title": "Node.js Connection Pool Exhaustion UnhandledPromiseRejection",
+    "cleaned_text": "(node:24810) UnhandledPromiseRejectionWarning: Error: Connection pool exhausted\n    at Pool.acquire (/app/node_modules/pg-pool/index.js:45:12)\n    at async QueryRunner.connect (/app/dist/db/runner.js:102:5)\n    at async OrderService.createOrder (/app/dist/services/order.js:64:10)",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "Low",
+        "priority": "P3",
+        "affected_component": "Database & Persistence",
+        "confidence_score": 0.75,
+        "reasoning": "[LLM Error - Rule Fallback] Minor anomaly or generic issue report without critical error signatures.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "Error",
+        "failure_point": "index.js:45",
+        "affected_code_path": [
+          "index.js:45",
+          "runner.js:102",
+          "order.js:64"
+        ],
+        "error_summary": "(node:24810) UnhandledPromiseRejectionWarning: Error: Connection pool exhausted",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Runtime execution failure near index.js:45. Unhandled exception condition caused pipeline breakdown during processing.",
+        "confidence_score": 0.75,
+        "supporting_evidence": [
+          {
+            "bug_id": "HIST-102",
+            "title": "Database Connection Pool Exhaustion under Concurrent API Load",
+            "relevance": "Matches error pattern with similarity score 0.49"
+          },
+          {
+            "bug_id": "HIST-105",
+            "title": "Async Task Queue Worker deadlock during Redis reconnect",
+            "relevance": "Matches error pattern with similarity score 0.47"
+          },
+          {
+            "bug_id": "550236",
+            "title": "53 test failures in pde.api.tools.tests for Y20190819-0900",
+            "relevance": "Matches error pattern with similarity score 0.42"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "HIST-102",
+            "title": "Database Connection Pool Exhaustion under Concurrent API Load",
+            "similarity_score": 0.4909,
+            "resolution_summary": "Resolved in HIST-102: Increased connection pool timeout limits and added automatic retry backoff logic."
+          },
+          {
+            "bug_id": "HIST-105",
+            "title": "Async Task Queue Worker deadlock during Redis reconnect",
+            "similarity_score": 0.4675,
+            "resolution_summary": "Resolved in HIST-105: Increased connection pool timeout limits and added automatic retry backoff logic."
+          },
+          {
+            "bug_id": "550236",
+            "title": "53 test failures in pde.api.tools.tests for Y20190819-0900",
+            "similarity_score": 0.4161,
+            "resolution_summary": "Resolved in 550236: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Investigate execution path at index.js:45.\n2. Addressing root cause: [LLM Fallback] Runtime execution failure near index.js:45. Unhandled exception condition caused pipeline breakdown during processing..\n3. Wrap potential failure block with structured try-catch exception handling. (Referencing past resolution from HIST-102: 'Resolved in HIST-102: Increased connection pool timeout limits and added automatic retry backoff logic.')",
+        "code_example": "try {\n    // Safe execution block\n} catch (Exception e) {\n    logger.error(\"Operation failed at index.js:45\", e);\n    throw new ApplicationException(\"Processing failed\", e);\n}",
+        "prevention_tips": [
+          "Add comprehensive logging around risky external interactions.",
+          "Ensure exception propagation includes root cause stack traces."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T05:49:24.026066+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T05:49:24.087600+00:00"
+  },
+  {
+    "submission_id": "E2E-TC-02",
+    "title": "Python FastAPI JWT Token Decoder KeyError",
+    "cleaned_text": "Traceback (most recent call last):\n  File \"/app/api/user_routes.py\", line 88, in get_current_user\n    user_id = decode_payload(token)\n  File \"/app/services/jwt_decoder.py\", line 34, in decode_payload\n    return payload['user_id']\nKeyError: 'user_id'",
+    "status": "open",
+    "analysis": {
+      "triage": {
+        "severity": "Low",
+        "priority": "P3",
+        "affected_component": "Authentication & Security",
+        "confidence_score": 0.75,
+        "reasoning": "[LLM Error - Rule Fallback] Minor anomaly or generic issue report without critical error signatures.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "KeyError",
+        "failure_point": "user_routes.py:88 (get_current_user)",
+        "affected_code_path": [
+          "user_routes.py:88 (get_current_user)",
+          "jwt_decoder.py:34 (decode_payload)"
+        ],
+        "error_summary": "KeyError: 'user_id'",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Data structure access violation in user_routes.py:88 (get_current_user). Attempted to read a non-existent dictionary key or out-of-bounds index from incoming payload.",
+        "confidence_score": 0.85,
+        "supporting_evidence": [
+          {
+            "bug_id": "HIST-101",
+            "title": "NullPointerException in UserAuthService during JWT Token Validation",
+            "relevance": "Matches error pattern with similarity score 0.46"
+          },
+          {
+            "bug_id": "550532",
+            "title": "while enter the invalid id does not show the error message",
+            "relevance": "Matches error pattern with similarity score 0.44"
+          },
+          {
+            "bug_id": "550386",
+            "title": "Http whiteboard bundle declares duplicate osgi.implementation capability via p2.inf",
+            "relevance": "Matches error pattern with similarity score 0.42"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "HIST-101",
+            "title": "NullPointerException in UserAuthService during JWT Token Validation",
+            "similarity_score": 0.4635,
+            "resolution_summary": "Resolved in HIST-101: Added null check validation prior to method execution and safe fallback return value."
+          },
+          {
+            "bug_id": "550532",
+            "title": "while enter the invalid id does not show the error message",
+            "similarity_score": 0.4389,
+            "resolution_summary": "Resolved in 550532: Applied bug fix patch, updated test coverage, and deployed verified build."
+          },
+          {
+            "bug_id": "550386",
+            "title": "Http whiteboard bundle declares duplicate osgi.implementation capability via p2.inf",
+            "similarity_score": 0.4168,
+            "resolution_summary": "Resolved in 550386: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Inspect payload handling around user_routes.py:88 (get_current_user).\n2. Replace direct dictionary access `request.json['user_id']` with safe getter `request.json.get('user_id')`.\n3. Handle missing key by returning HTTP 400 Bad Request with a clear field validation error response. (Referencing past resolution from HIST-101: 'Resolved in HIST-101: Added null check validation prior to method execution and safe fallback return value.')",
+        "code_example": "# Proposed Python Fix for user_routes.py:88 (get_current_user)\nuser_id = request.json.get('user_id')\nif not user_id:\n    return jsonify({'error': 'Missing required parameter: user_id'}), 400",
+        "prevention_tips": [
+          "Use Pydantic or Marshmallow for strict request schema validation.",
+          "Never use raw bracket dictionary lookups on unvalidated user input.",
+          "Add automated test cases with incomplete JSON payloads."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T05:49:23.215396+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T05:49:23.270307+00:00"
+  },
+  {
+    "submission_id": "E2E-TC-01",
+    "title": "Java Spring Boot Auth Filter NullPointerException",
+    "cleaned_text": "2026-08-25 10:15:22 ERROR [main] com.auth.UserAuthService - Authentication filter error\njava.lang.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"tokenHeader\" is null\n\tat com.auth.UserAuthService.validateToken(UserAuthService.java:42)\n\tat com.api.SecurityFilter.doFilter(SecurityFilter.java:18)\n\tat org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)",
+    "status": "resolved",
+    "analysis": {
+      "triage": {
+        "severity": "High",
+        "priority": "P1",
+        "affected_component": "Authentication & Security",
+        "confidence_score": 0.88,
+        "reasoning": "[LLM Error - Rule Fallback] Detected unhandled exception or service blocking failure affecting runtime operations.",
+        "used_fallback": true
+      },
+      "log_analysis": {
+        "exception_type": "NullPointerException",
+        "failure_point": "UserAuthService.java:42 (validateToken)",
+        "affected_code_path": [
+          "UserAuthService.java:42 (validateToken)",
+          "SecurityFilter.java:18 (doFilter)",
+          "ApplicationFilterChain.java:193 (internalDoFilter)"
+        ],
+        "error_summary": "2026-08-25 10:15:22 ERROR [main] com.auth.UserAuthService - Authentication filter error",
+        "used_fallback": true
+      },
+      "root_cause": {
+        "cause_hypothesis": "[LLM Fallback] Unchecked null reference dereference in UserAuthService.java:42 (validateToken). A variable or object reference was accessed prior to null-validation or initialization check.",
+        "confidence_score": 0.9,
+        "supporting_evidence": [
+          {
+            "bug_id": "HIST-101",
+            "title": "NullPointerException in UserAuthService during JWT Token Validation",
+            "relevance": "Matches error pattern with similarity score 0.80"
+          },
+          {
+            "bug_id": "550090",
+            "title": "URISyntaxException if AUT Location contains Spaces",
+            "relevance": "Matches error pattern with similarity score 0.45"
+          },
+          {
+            "bug_id": "550375",
+            "title": "Remove unused API filter",
+            "relevance": "Matches error pattern with similarity score 0.44"
+          }
+        ],
+        "used_fallback": true
+      },
+      "duplicate_detection": {
+        "is_duplicate": true,
+        "match_count": 3,
+        "top_matches": [
+          {
+            "bug_id": "HIST-101",
+            "title": "NullPointerException in UserAuthService during JWT Token Validation",
+            "similarity_score": 0.7957,
+            "resolution_summary": "Resolved in HIST-101: Added null check validation prior to method execution and safe fallback return value."
+          },
+          {
+            "bug_id": "550090",
+            "title": "URISyntaxException if AUT Location contains Spaces",
+            "similarity_score": 0.4452,
+            "resolution_summary": "Resolved in 550090: Applied bug fix patch, updated test coverage, and deployed verified build."
+          },
+          {
+            "bug_id": "550375",
+            "title": "Remove unused API filter",
+            "similarity_score": 0.4427,
+            "resolution_summary": "Resolved in 550375: Applied bug fix patch, updated test coverage, and deployed verified build."
+          }
+        ],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "[LLM Fallback] 1. Open the file containing UserAuthService.java:42 (validateToken).\n2. Add explicit null guard condition before dereferencing variables (e.g. `if (tokenHeader == null || tokenHeader.isEmpty())`).\n3. Return appropriate HTTP 401 Unauthorized or thrown custom AuthenticationException instead of crashing.\n4. Add unit test coverage verifying request behavior when authorization headers are missing. (Referencing past resolution from HIST-101: 'Resolved in HIST-101: Added null check validation prior to method execution and safe fallback return value.')",
+        "code_example": "// Proposed Refactoring Fix for UserAuthService.java:42 (validateToken)\nif (tokenHeader == null || tokenHeader.trim().isEmpty()) {\n    logger.warn(\"Missing or empty authorization header in request\");\n    throw new InvalidTokenException(\"Authorization token is required\");\n}\nreturn tokenHeader.equals(expectedToken);",
+        "prevention_tips": [
+          "Use `@NonNull` / `@Nullable` annotations or Java `Optional<T>` wrappers.",
+          "Enforce strict API request payload validation middleware.",
+          "Include automated integration test cases for missing/null header fields."
+        ],
+        "used_fallback": true
+      },
+      "analyzed_at": "2026-08-26T05:49:22.508583+00:00",
+      "agent_status": "partial_llm"
+    },
+    "submitted_at": "2026-08-26T05:49:22.664553+00:00",
+    "actual_fix": "Apply explicit null check for tokenHeader: if (tokenHeader != null && tokenHeader.startsWith('Bearer '))",
+    "resolved_at": "2026-08-26T05:49:26.881522+00:00"
+  },
+  {
+    "submission_id": "SUB-JAVA-NPE01",
+    "title": "NullPointerException in Auth Filter Header Parsing",
+    "cleaned_text": "java.lang.NullPointerException: Cannot invoke String.equals(Object) because tokenHeader is null at com.auth.UserAuthService.validateToken(UserAuthService.java:42) at com.api.SecurityFilter.doFilter(SecurityFilter.java:18)",
+    "status": "resolved",
+    "actual_fix": "Add explicit null check for Authorization header before calling string comparison method: if (tokenHeader != null && tokenHeader.startsWith('Bearer '))",
+    "resolved_at": "2026-08-20T14:30:00Z",
+    "submitted_at": "2026-08-20T10:15:00Z",
+    "analysis": {
+      "triage": {
+        "severity": "High",
+        "priority": "P1",
+        "affected_component": "Authentication",
+        "confidence_score": 0.95,
+        "reasoning": "Uncaught NullPointerException in security filter causes HTTP 500 on unauthenticated requests.",
+        "used_fallback": false
+      },
+      "log_analysis": {
+        "exception_type": "NullPointerException",
+        "failure_point": "UserAuthService.java:42",
+        "affected_code_path": [
+          "com.auth.UserAuthService.validateToken(UserAuthService.java:42)",
+          "com.api.SecurityFilter.doFilter(SecurityFilter.java:18)"
+        ],
+        "error_summary": "NullPointer dereference on tokenHeader in UserAuthService",
+        "used_fallback": false
+      },
+      "root_cause": {
+        "cause_hypothesis": "Missing sanity validation for HTTP Authorization header when client submits request without Bearer token header.",
+        "confidence_score": 0.92,
+        "supporting_evidence": [
+          {
+            "bug_id": "HIST-AUTH-09",
+            "title": "Missing Bearer Token Validation in Filter",
+            "relevance": "Matches unhandled null header dereference pattern in API security filter."
+          }
+        ],
+        "used_fallback": false
+      },
+      "duplicate_detection": {
+        "is_duplicate": false,
+        "match_count": 0,
+        "top_matches": [],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "Check tokenHeader for null before calling .equals() or .startsWith().",
+        "code_example": "if (tokenHeader != null && tokenHeader.startsWith(\"Bearer \")) { ... }",
+        "prevention_tips": [
+          "Use @NonNull annotations or Optional container types.",
+          "Add automated integration tests for unauthenticated endpoints."
+        ],
+        "used_fallback": false
+      },
+      "analyzed_at": "2026-08-20T10:15:00Z",
+      "agent_status": "completed"
+    }
+  },
+  {
+    "submission_id": "SUB-PY-KEYERR02",
+    "title": "KeyError 'user_id' in FastAPI JWT Token Decoder",
+    "cleaned_text": "KeyError: 'user_id' File /app/services/jwt_decoder.py line 34 in decode_payload payload['user_id'] File /app/api/user_routes.py line 88 in get_current_user",
+    "status": "resolved",
+    "actual_fix": "Use payload.get('user_id') or payload.get('sub') with fallback validation instead of direct dictionary key indexing.",
+    "resolved_at": "2026-08-21T11:00:00Z",
+    "submitted_at": "2026-08-21T09:10:00Z",
+    "analysis": {
+      "triage": {
+        "severity": "Medium",
+        "priority": "P2",
+        "affected_component": "Authentication",
+        "confidence_score": 0.88,
+        "reasoning": "Missing dictionary key in JWT payload causes unexpected crash during token validation.",
+        "used_fallback": false
+      },
+      "log_analysis": {
+        "exception_type": "KeyError",
+        "failure_point": "jwt_decoder.py:34",
+        "affected_code_path": [
+          "/app/services/jwt_decoder.py:34",
+          "/app/api/user_routes.py:88"
+        ],
+        "error_summary": "KeyError: 'user_id' during payload key access",
+        "used_fallback": false
+      },
+      "root_cause": {
+        "cause_hypothesis": "JWT tokens issued by external OAuth provider use 'sub' key instead of 'user_id', causing KeyError when accessing payload dictionary directly.",
+        "confidence_score": 0.89,
+        "supporting_evidence": [],
+        "used_fallback": false
+      },
+      "duplicate_detection": {
+        "is_duplicate": false,
+        "match_count": 0,
+        "top_matches": [],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "Use payload.get('user_id') or payload.get('sub') safely.",
+        "code_example": "user_id = payload.get('user_id') or payload.get('sub')",
+        "prevention_tips": [
+          "Avoid direct key access on unvalidated dictionaries.",
+          "Standardize JWT claim schema across auth services."
+        ],
+        "used_fallback": false
+      },
+      "analyzed_at": "2026-08-21T09:10:00Z",
+      "agent_status": "completed"
+    }
+  },
+  {
+    "submission_id": "SUB-NODE-UNHANDLED03",
+    "title": "UnhandledPromiseRejection in Node.js Database Connection Pool",
+    "cleaned_text": "UnhandledPromiseRejectionWarning: Error: Connection pool exhausted at Pool.acquire (/app/node_modules/pg-pool/index.js:45:12) at async QueryRunner.connect (/app/dist/db/runner.js:102)",
+    "status": "open",
+    "actual_fix": null,
+    "submitted_at": "2026-08-22T16:20:00Z",
+    "analysis": {
+      "triage": {
+        "severity": "Critical",
+        "priority": "P0",
+        "affected_component": "Database",
+        "confidence_score": 0.94,
+        "reasoning": "Database pool exhaustion blocks all incoming API requests and causes node process to crash.",
+        "used_fallback": false
+      },
+      "log_analysis": {
+        "exception_type": "UnhandledPromiseRejection",
+        "failure_point": "pg-pool/index.js:45",
+        "affected_code_path": [
+          "/app/node_modules/pg-pool/index.js:45",
+          "/app/dist/db/runner.js:102"
+        ],
+        "error_summary": "Connection pool exhausted under high concurrent request load",
+        "used_fallback": false
+      },
+      "root_cause": {
+        "cause_hypothesis": "Database client connections are acquired inside try blocks without a corresponding client.release() in finally blocks, causing connection leakage.",
+        "confidence_score": 0.91,
+        "supporting_evidence": [],
+        "used_fallback": false
+      },
+      "duplicate_detection": {
+        "is_duplicate": false,
+        "match_count": 0,
+        "top_matches": [],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "Always wrap database client usage in try-finally and release connections.",
+        "code_example": "const client = await pool.connect(); try { await client.query(...); } finally { client.release(); }",
+        "prevention_tips": [
+          "Increase max database connection pool size if required.",
+          "Set connection release timeouts to prevent lingering active connections."
+        ],
+        "used_fallback": false
+      },
+      "analyzed_at": "2026-08-22T16:20:00Z",
+      "agent_status": "completed"
+    }
+  },
+  {
+    "submission_id": "SUB-SQL-DEADLOCK04",
+    "title": "PostgreSQL Deadlock Detected during Concurrent Transaction Updates",
+    "cleaned_text": "ERROR: deadlock detected DETAIL: Process 14202 waits for ShareLock on transaction 88401; blocked by process 14205. Process 14205 waits for ExclusiveLock on tuple (42, 12) of relation 'orders'; blocked by process 14202.",
+    "status": "resolved",
+    "actual_fix": "Standardized table update locking order across payment and order processing worker routines.",
+    "resolved_at": "2026-08-23T14:15:00Z",
+    "submitted_at": "2026-08-23T11:00:00Z",
+    "analysis": {
+      "triage": {
+        "severity": "High",
+        "priority": "P1",
+        "affected_component": "Database",
+        "confidence_score": 0.92,
+        "reasoning": "Deadlocks roll back active payment transactions under concurrent load.",
+        "used_fallback": false
+      },
+      "log_analysis": {
+        "exception_type": "DeadlockDetected",
+        "failure_point": "relation 'orders'",
+        "affected_code_path": [
+          "Process 14202 waits for ShareLock on transaction 88401",
+          "Process 14205 waits for ExclusiveLock on relation orders"
+        ],
+        "error_summary": "PostgreSQL deadlock between Process 14202 and Process 14205 on relation orders",
+        "used_fallback": false
+      },
+      "root_cause": {
+        "cause_hypothesis": "Inconsistent order of acquiring locks on rows in 'orders' and 'payments' tables across different worker threads.",
+        "confidence_score": 0.9,
+        "supporting_evidence": [],
+        "used_fallback": false
+      },
+      "duplicate_detection": {
+        "is_duplicate": false,
+        "match_count": 0,
+        "top_matches": [],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "Enforce strict, consistent locking order across all concurrent transactions.",
+        "code_example": "SELECT * FROM orders WHERE id = :id FOR UPDATE; -- Always lock orders table first before payments table",
+        "prevention_tips": [
+          "Keep transaction scopes short.",
+          "Use retry mechanisms with exponential backoff on deadlock errors."
+        ],
+        "used_fallback": false
+      },
+      "analyzed_at": "2026-08-23T11:00:00Z",
+      "agent_status": "completed"
+    }
+  },
+  {
+    "submission_id": "SUB-GO-PANIC05",
+    "title": "Go Runtime Panic: invalid memory address or nil pointer dereference",
+    "cleaned_text": "panic: runtime error: invalid memory address or nil pointer dereference [signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x6b4a21] goroutine 34 [running]: main.processRequest(0x0, 0x0) /app/server.go:67 +0x3b",
+    "status": "open",
+    "actual_fix": null,
+    "submitted_at": "2026-08-24T08:45:00Z",
+    "analysis": {
+      "triage": {
+        "severity": "Critical",
+        "priority": "P0",
+        "affected_component": "API Gateway",
+        "confidence_score": 0.93,
+        "reasoning": "Go runtime panic crashes the HTTP server process.",
+        "used_fallback": false
+      },
+      "log_analysis": {
+        "exception_type": "NilPointerDereference",
+        "failure_point": "server.go:67",
+        "affected_code_path": [
+          "/app/server.go:67"
+        ],
+        "error_summary": "Go SIGSEGV nil pointer dereference in main.processRequest",
+        "used_fallback": false
+      },
+      "root_cause": {
+        "cause_hypothesis": "Pointer parameter passed to processRequest function is nil when request body decoding fails.",
+        "confidence_score": 0.91,
+        "supporting_evidence": [],
+        "used_fallback": false
+      },
+      "duplicate_detection": {
+        "is_duplicate": false,
+        "match_count": 0,
+        "top_matches": [],
+        "used_fallback": false
+      },
+      "remediation": {
+        "actionable_fix": "Add nil pointer check before accessing struct fields inside processRequest.",
+        "code_example": "if req == nil { return fmt.Errorf(\"request object is nil\") }",
+        "prevention_tips": [
+          "Use recover() middleware to prevent process crashes on panic.",
+          "Verify nil checks on all struct pointer arguments."
+        ],
+        "used_fallback": false
+      },
+      "analyzed_at": "2026-08-24T08:45:00Z",
+      "agent_status": "completed"
+    }
+  }
+]
